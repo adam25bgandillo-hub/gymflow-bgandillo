@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Wireframes de baixa fidelitat de les dues interfícies de GymFlow."
+    />
+    <title>GymFlow · Wireframes de baixa fidelitat</title>
+    <style>
+      :root {
+        font-family: Arial, Helvetica, sans-serif;
+        color: #222;
+        background: #fff;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .layout {
+        min-height: 100vh;
+      }
+
+      .sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        display: flex;
+        width: 224px;
+        flex-direction: column;
+        gap: 40px;
+        padding: 24px 16px;
+        border-right: 1px solid #777;
+        background: #f3f3f3;
+      }
+
+      .logo-placeholder {
+        display: grid;
+        min-height: 48px;
+        place-items: center start;
+        padding: 0 12px;
+        border: 1px solid #777;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+
+      .nav-label,
+      .eyebrow {
+        margin: 0 0 10px;
+        color: #666;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .nav-list {
+        display: grid;
+        gap: 6px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .nav-list a {
+        display: block;
+        padding: 11px 12px;
+        border: 1px solid transparent;
+        font-size: 14px;
+      }
+
+      .nav-list a:hover,
+      .nav-list a[aria-current="page"] {
+        border-color: #777;
+        background: #e4e4e4;
+      }
+
+      .account-placeholder {
+        display: grid;
+        gap: 8px;
+        margin-top: auto;
+        padding: 14px 12px 0;
+        border-top: 1px solid #999;
+      }
+
+      .line {
+        display: block;
+        height: 8px;
+        background: #d3d3d3;
+      }
+
+      .line + .line {
+        margin-top: 8px;
+      }
+
+      .line.short {
+        width: 42%;
+      }
+
+      .line.medium {
+        width: 68%;
+      }
+
+      .line.long {
+        width: 90%;
+      }
+
+      .line.title {
+        height: 16px;
+        width: 48%;
+        margin-bottom: 10px;
+        background: #bdbdbd;
+      }
+
+      .main {
+        max-width: 1500px;
+        margin-left: 224px;
+        padding: 36px clamp(20px, 4vw, 56px) 48px;
+      }
+
+      .page-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 24px;
+        margin: 0 auto 28px;
+      }
+
+      .page-header h1 {
+        margin: 0 0 8px;
+        font-size: clamp(24px, 3vw, 32px);
+        font-weight: 600;
+      }
+
+      .page-header p:last-child {
+        margin: 0;
+        color: #666;
+        font-size: 14px;
+      }
+
+      .header-actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      .outline-placeholder {
+        min-width: 38px;
+        min-height: 36px;
+        border: 1px solid #777;
+        background: #fff;
+      }
+
+      .content {
+        display: grid;
+        gap: 16px;
+        max-width: 1220px;
+        margin: 0 auto;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .card {
+        min-width: 0;
+        border: 1px solid #777;
+        background: #fff;
+      }
+
+      .stat-card {
+        display: grid;
+        grid-template-columns: 36px 1fr;
+        align-items: center;
+        gap: 12px;
+        min-height: 116px;
+        padding: 16px;
+      }
+
+      .icon-placeholder {
+        width: 36px;
+        height: 36px;
+        border: 1px solid #888;
+        background: #ededed;
+      }
+
+      .stat-value {
+        width: 54px;
+        height: 22px;
+        margin-bottom: 10px;
+        background: #bdbdbd;
+      }
+
+      .stat-label {
+        display: block;
+        margin-bottom: 8px;
+        color: #555;
+        font-size: 12px;
+      }
+
+      .dashboard-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+        gap: 16px;
+      }
+
+      .panel {
+        padding: 20px;
+        scroll-margin-top: 24px;
+      }
+
+      .panel-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        min-height: 44px;
+        margin-bottom: 16px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid #bbb;
+      }
+
+      .panel-heading h2 {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 600;
+      }
+
+      .panel-heading p {
+        margin: 5px 0 0;
+        color: #666;
+        font-size: 12px;
+      }
+
+      .text-placeholder {
+        width: 80px;
+        height: 10px;
+        margin-top: 5px;
+        background: #d3d3d3;
+      }
+
+      .activity-row {
+        display: grid;
+        grid-template-columns: 50px 1fr auto;
+        align-items: center;
+        gap: 12px;
+        min-height: 60px;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .activity-row:last-child,
+      .member-row:last-child {
+        border-bottom: 0;
+      }
+
+      .time-placeholder {
+        width: 42px;
+        height: 10px;
+        background: #bdbdbd;
+      }
+
+      .activity-copy .line:first-child,
+      .member-copy .line:first-child {
+        height: 10px;
+        background: #bdbdbd;
+      }
+
+      .activity-copy .line:last-child,
+      .member-copy .line:last-child {
+        height: 7px;
+        margin-top: 7px;
+        background: #dedede;
+      }
+
+      .tag-placeholder {
+        width: 70px;
+        height: 24px;
+        border: 1px solid #aaa;
+        background: #eee;
+      }
+
+      .member-row {
+        display: grid;
+        grid-template-columns: 34px 1fr;
+        align-items: center;
+        gap: 11px;
+        min-height: 58px;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .avatar-placeholder {
+        width: 32px;
+        height: 32px;
+        border: 1px solid #888;
+        background: #e6e6e6;
+      }
+
+      .occupancy {
+        display: grid;
+        grid-template-columns: 1fr minmax(160px, 0.7fr);
+        align-items: center;
+        gap: 24px;
+        min-height: 118px;
+      }
+
+      .occupancy .line.title {
+        width: 180px;
+        margin: 0 0 12px;
+      }
+
+      .meter-placeholder {
+        height: 14px;
+        border: 1px solid #888;
+        background: #eee;
+      }
+
+      .meter-placeholder span {
+        display: block;
+        width: 24%;
+        height: 100%;
+        background: #aaa;
+      }
+
+      .screen-card {
+        scroll-margin-top: 24px;
+      }
+
+      .screen-title {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        margin: 0 0 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #bbb;
+      }
+
+      .screen-title h2 {
+        margin: 0;
+        font-size: 19px;
+      }
+
+      .screen-title p,
+      .wire-note {
+        margin: 6px 0 0;
+        color: #555;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .desktop-frame {
+        min-height: 300px;
+        padding: 20px;
+        border: 2px solid #777;
+        background: #f7f7f7;
+      }
+
+      .phone-frame {
+        width: min(100%, 390px);
+        margin: 0 auto;
+        padding: 16px;
+        border: 3px solid #666;
+        border-radius: 24px;
+        background: #f7f7f7;
+      }
+
+      .wire-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #aaa;
+      }
+
+      .wire-toolbar strong {
+        font-size: 18px;
+      }
+
+      .wire-button,
+      .wire-field,
+      .wire-select {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border: 1px solid #666;
+        border-radius: 4px;
+        background: #e8e8e8;
+        color: #222;
+        font: inherit;
+        text-align: left;
+      }
+
+      .wire-button {
+        font-weight: 700;
+      }
+
+      .wire-button.secondary {
+        background: #fff;
+      }
+
+      .wire-field,
+      .wire-select {
+        width: 100%;
+        justify-content: flex-start;
+        background: #fff;
+      }
+
+      .wire-form {
+        display: grid;
+        gap: 14px;
+        max-width: 460px;
+        margin: 36px auto;
+        padding: 24px;
+        border: 1px solid #888;
+        background: #fff;
+      }
+
+      .wire-form label {
+        display: grid;
+        gap: 6px;
+        font-weight: 700;
+      }
+
+      .wire-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .wire-box {
+        min-width: 0;
+        padding: 16px;
+        border: 1px solid #888;
+        background: #fff;
+      }
+
+      .wire-box h3 {
+        margin: 0 0 12px;
+        font-size: 17px;
+      }
+
+      .wire-list {
+        display: grid;
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .wire-list li {
+        padding: 12px;
+        border: 1px solid #aaa;
+        background: #fff;
+      }
+
+      .wire-table-wrap {
+        overflow-x: auto;
+      }
+
+      .wire-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+      }
+
+      .wire-table th,
+      .wire-table td {
+        padding: 12px;
+        border: 1px solid #aaa;
+        text-align: left;
+      }
+
+      .wire-table th {
+        background: #e8e8e8;
+      }
+
+      .wire-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .mobile-nav {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px;
+        margin-top: 16px;
+        padding-top: 12px;
+        border-top: 1px solid #aaa;
+      }
+
+      .mobile-nav a {
+        min-height: 48px;
+        display: grid;
+        place-items: center;
+        padding: 5px;
+        border: 1px solid #aaa;
+        background: #eee;
+        font-size: 12px;
+        text-align: center;
+      }
+
+      .state-samples {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      .state-sample {
+        min-width: 0;
+        padding: 14px;
+        border: 2px dashed #888;
+        background: #fff;
+      }
+
+      .state-sample h3 {
+        margin: 0 0 8px;
+        font-size: 15px;
+      }
+
+      .text-link {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .wireflow {
+        margin: 14px 0 0;
+        padding: 12px;
+        border: 1px dashed #888;
+        background: #fff;
+        font-weight: 700;
+      }
+
+      @media (max-width: 640px) {
+        .desktop-frame {
+          padding: 12px;
+        }
+
+        .wire-grid,
+        .state-samples {
+          grid-template-columns: 1fr;
+        }
+
+        .screen-title {
+          flex-direction: column;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .sidebar {
+          width: 190px;
+        }
+
+        .main {
+          margin-left: 190px;
+          padding-inline: 24px;
+        }
+
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 640px) {
+        .sidebar {
+          position: static;
+          width: 100%;
+          gap: 14px;
+          padding: 12px 16px;
+          border-right: 0;
+          border-bottom: 1px solid #777;
+        }
+
+        .logo-placeholder {
+          min-height: 38px;
+        }
+
+        .sidebar nav {
+          overflow-x: auto;
+        }
+
+        .nav-label,
+        .account-placeholder {
+          display: none;
+        }
+
+        .nav-list {
+          display: flex;
+          min-width: max-content;
+          gap: 4px;
+        }
+
+        .nav-list a {
+          padding: 9px 10px;
+        }
+
+        .main {
+          margin-left: 0;
+          padding: 24px 16px 36px;
+        }
+
+        .page-header {
+          margin-bottom: 20px;
+        }
+
+        .header-actions {
+          gap: 5px;
+        }
+
+        .outline-placeholder {
+          min-width: 30px;
+          min-height: 30px;
+        }
+
+        .dashboard-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .occupancy {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .page-header p:last-child {
+          max-width: 230px;
+          line-height: 1.5;
+        }
+
+        .stats {
+          gap: 8px;
+        }
+
+        .stat-card {
+          grid-template-columns: 28px 1fr;
+          gap: 8px;
+          min-height: 100px;
+          padding: 10px;
+        }
+
+        .icon-placeholder {
+          width: 28px;
+          height: 28px;
+        }
+
+        .panel {
+          padding: 15px;
+        }
+
+        .tag-placeholder {
+          width: 48px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="logo-placeholder" aria-label="Espai reservat per al logotip">GYMFLOW</div>
+
+        <nav aria-label="Navegació principal">
+          <p class="nav-label">Recepció · escriptori</p>
+          <ul class="nav-list">
+            <li><a href="#recepcio-login">1. Inici de sessió</a></li>
+            <li><a href="#resumen" aria-current="page">2. Tauler</a></li>
+            <li><a href="#recepcio-socis">3. Llista de socis</a></li>
+            <li><a href="#recepcio-fitxa">4. Fitxa de soci</a></li>
+          </ul>
+          <p class="nav-label">Soci · mòbil</p>
+          <ul class="nav-list">
+            <li><a href="#soci-inici">5. Inici</a></li>
+            <li><a href="#soci-calendari">6. Reserves</a></li>
+          </ul>
+        </nav>
+
+        <div class="account-placeholder" aria-label="Espai reservat per al perfil">
+          <span class="line medium"></span>
+          <span class="line short"></span>
+        </div>
+      </aside>
+
+      <main class="main" id="resumen">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Setmana 10 · Wireframes de baixa fidelitat</p>
+            <h1>GymFlow · sis pantalles principals</h1>
+            <p>Esquelets en escala de grisos. Els controls són representacions visuals; la navegació del document permet saltar entre pantalles.</p>
+          </div>
+          <div class="header-actions" aria-label="Enllaços del projecte">
+            <a class="wire-button secondary" href="https://www.figma.com/make/BykEf9ijHpX3b9HAQbXpsE/GymFlow?t=7NS3U8Rhxwiutb2J-1" target="_blank" rel="noreferrer">Obre Figma</a>
+          </div>
+        </header>
+
+        <div class="content">
+          <div class="screen-title">
+            <div>
+              <h2>2. Tauler de recepció</h2>
+              <p>Indicadors del centre, activitat d'avui i ocupació de les sales.</p>
+            </div>
+            <span class="eyebrow">Wireframe 1440 px</span>
+          </div>
+          <section class="stats" aria-label="Resum d'indicadors">
+            <article class="card stat-card">
+              <span class="icon-placeholder" aria-hidden="true"></span>
+              <div>
+                <span class="stat-value" aria-hidden="true"></span>
+                <span class="stat-label">Socis actius</span>
+                <span class="line short"></span>
+              </div>
+            </article>
+            <article class="card stat-card">
+              <span class="icon-placeholder" aria-hidden="true"></span>
+              <div>
+                <span class="stat-value" aria-hidden="true"></span>
+                <span class="stat-label">Quotes al dia</span>
+                <span class="line medium"></span>
+              </div>
+            </article>
+            <article class="card stat-card">
+              <span class="icon-placeholder" aria-hidden="true"></span>
+              <div>
+                <span class="stat-value" aria-hidden="true"></span>
+                <span class="stat-label">Classes d'avui</span>
+                <span class="line short"></span>
+              </div>
+            </article>
+            <article class="card stat-card">
+              <span class="icon-placeholder" aria-hidden="true"></span>
+              <div>
+                <span class="stat-value" aria-hidden="true"></span>
+                <span class="stat-label">Accessos d'avui</span>
+                <span class="line medium"></span>
+              </div>
+            </article>
+          </section>
+
+          <div class="dashboard-grid">
+            <section class="card panel" id="calendario">
+              <div class="panel-heading">
+                <div>
+                  <h2>Activitat d'avui</h2>
+                  <p>Classes programades</p>
+                </div>
+                <span class="text-placeholder" aria-hidden="true"></span>
+              </div>
+              <div class="activity-row">
+                <span class="time-placeholder" aria-hidden="true"></span>
+                <div class="activity-copy" aria-label="Nom i detall de la classe">
+                  <span class="line medium"></span>
+                  <span class="line short"></span>
+                </div>
+                <span class="tag-placeholder" aria-label="Estat de la classe"></span>
+              </div>
+              <div class="activity-row">
+                <span class="time-placeholder" aria-hidden="true"></span>
+                <div class="activity-copy" aria-label="Nom i detall de la classe">
+                  <span class="line long"></span>
+                  <span class="line short"></span>
+                </div>
+                <span class="tag-placeholder" aria-label="Estat de la classe"></span>
+              </div>
+              <div class="activity-row">
+                <span class="time-placeholder" aria-hidden="true"></span>
+                <div class="activity-copy" aria-label="Nom i detall de la classe">
+                  <span class="line medium"></span>
+                  <span class="line short"></span>
+                </div>
+                <span class="tag-placeholder" aria-label="Estat de la classe"></span>
+              </div>
+            </section>
+
+            <section class="card panel" id="socios">
+              <div class="panel-heading">
+                <div>
+                  <h2>Socis recents</h2>
+                  <p>Altes de l'últim període</p>
+                </div>
+                <span class="text-placeholder" aria-hidden="true"></span>
+              </div>
+              <div class="member-row">
+                <span class="avatar-placeholder" aria-hidden="true"></span>
+                <div class="member-copy" aria-label="Nom i detall del soci">
+                  <span class="line medium"></span>
+                  <span class="line short"></span>
+                </div>
+              </div>
+              <div class="member-row">
+                <span class="avatar-placeholder" aria-hidden="true"></span>
+                <div class="member-copy" aria-label="Nom i detall del soci">
+                  <span class="line long"></span>
+                  <span class="line short"></span>
+                </div>
+              </div>
+              <div class="member-row">
+                <span class="avatar-placeholder" aria-hidden="true"></span>
+                <div class="member-copy" aria-label="Nom i detall del soci">
+                  <span class="line medium"></span>
+                  <span class="line short"></span>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <section class="card panel occupancy" aria-label="Ocupació del centre">
+            <div>
+              <p class="eyebrow">Ocupació actual</p>
+              <span class="line title" aria-hidden="true"></span>
+              <span class="line medium" aria-hidden="true"></span>
+            </div>
+            <div class="meter-placeholder" aria-label="Indicador d'ocupació">
+              <span></span>
+            </div>
+          </section>
+
+          <section class="card panel screen-card" id="recepcio-login" aria-labelledby="recepcio-login-title">
+            <div class="screen-title">
+              <div>
+                <h2 id="recepcio-login-title">1. Inici de sessió · Recepció</h2>
+                <p>Escriptori · accés al tauler de gestió.</p>
+              </div>
+              <span class="eyebrow">Wireframe 1440 px</span>
+            </div>
+            <div class="desktop-frame">
+              <form class="wire-form" aria-label="Formulari d'inici de sessió de recepció">
+                <h3>Club Esportiu Turó</h3>
+                <p class="wire-note">Accés per al personal de recepció</p>
+                <label>Correu electrònic
+                  <span class="wire-field">nom@clubturo.cat</span>
+                </label>
+                <label>Contrasenya
+                  <span class="wire-field">••••••••••</span>
+                </label>
+                <a class="text-link" href="#recepcio-login">He oblidat la contrasenya</a>
+                <a class="wire-button" href="#resumen">Inicia la sessió</a>
+              </form>
+            </div>
+          </section>
+
+          <section class="card panel screen-card" id="recepcio-socis" aria-labelledby="recepcio-socis-title">
+            <div class="screen-title">
+              <div>
+                <h2 id="recepcio-socis-title">3. Llista de socis · Recepció</h2>
+                <p>Cerca ràpida, estat de quota i accés a la fitxa o a l'alta.</p>
+              </div>
+              <span class="eyebrow">Wireframe 1440 px</span>
+            </div>
+            <div class="desktop-frame">
+              <div class="wire-toolbar">
+                <strong>Socis</strong>
+                <a class="wire-button" href="#recepcio-fitxa">+ Alta de soci</a>
+              </div>
+              <div class="wire-grid">
+                <label class="wire-field" aria-label="Cerca per nom o identificador">Cerca per nom, cognoms o DNI</label>
+                <label class="wire-select" aria-label="Filtre d'estat de quota">Filtra per estat de quota: Tots</label>
+              </div>
+              <div class="wire-table-wrap">
+                <table class="wire-table">
+                  <thead><tr><th>Nom i cognoms</th><th>Núm. soci</th><th>Quota</th><th>Últim accés</th><th>Acció</th></tr></thead>
+                  <tbody>
+                    <tr><td>Laia Soler</td><td>00428</td><td>Al dia</td><td>Avui, 08:42</td><td><a class="text-link" href="#recepcio-fitxa">Obre la fitxa</a></td></tr>
+                    <tr><td>Marc Vidal</td><td>00715</td><td>Pendent</td><td>Ahir, 19:10</td><td><a class="text-link" href="#recepcio-fitxa">Obre la fitxa</a></td></tr>
+                    <tr><td>Núria Costa</td><td>00906</td><td>Al dia</td><td>Avui, 09:15</td><td><a class="text-link" href="#recepcio-fitxa">Obre la fitxa</a></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="wire-actions">
+                <a class="wire-button secondary" href="#recepcio-socis">Anterior</a>
+                <span class="wire-note">Pàgina 1 de 40 · 1.200 socis</span>
+                <a class="wire-button secondary" href="#recepcio-socis">Següent</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="card panel screen-card" id="recepcio-fitxa" aria-labelledby="recepcio-fitxa-title">
+            <div class="screen-title">
+              <div>
+                <h2 id="recepcio-fitxa-title">4. Fitxa de soci · Recepció</h2>
+                <p>Dades personals, estat de quota i historial relacionats en una sola vista.</p>
+              </div>
+              <span class="eyebrow">Wireframe 1440 px</span>
+            </div>
+            <div class="desktop-frame">
+              <div class="wire-toolbar">
+                <strong>Fitxa de Laia Soler · Soci núm. 00428</strong>
+                <button class="wire-button secondary" type="button" aria-label="Ajuda">?</button>
+              </div>
+              <div class="wire-grid">
+                <section class="wire-box">
+                  <h3>Dades del soci</h3>
+                  <ul class="wire-list">
+                    <li>Nom: Laia Soler</li>
+                    <li>Correu: laia.soler@example.cat</li>
+                    <li>Telèfon: 600 000 000</li>
+                    <li>Alta: 12/09/2025</li>
+                  </ul>
+                  <div class="wire-actions">
+                    <button class="wire-button secondary" type="button">Edita les dades</button>
+                    <button class="wire-button" type="button">Exporta PDF</button>
+                  </div>
+                </section>
+                <section class="wire-box">
+                  <h3>Quota i accés</h3>
+                  <ul class="wire-list">
+                    <li>Estat de quota: Al dia</li>
+                    <li>Tipus de quota: Completa</li>
+                    <li>Proper cobrament: 01/12/2026</li>
+                    <li>Accés al centre: Autoritzat</li>
+                  </ul>
+                </section>
+                <section class="wire-box">
+                  <h3>Historial de classes</h3>
+                  <ul class="wire-list">
+                    <li>Spinning · 02/12/2026 · Assistència</li>
+                    <li>Ioga · 30/11/2026 · Assistència</li>
+                    <li>Spinning · 28/11/2026 · Cancel·lada</li>
+                  </ul>
+                </section>
+                <section class="wire-box">
+                  <h3>Accions</h3>
+                  <div class="wire-actions">
+                    <button class="wire-button secondary" type="button">Registra un pagament</button>
+                    <button class="wire-button secondary" type="button">Revisa l'accés</button>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </section>
+
+          <section class="card panel screen-card" id="soci-inici" aria-labelledby="soci-inici-title">
+            <div class="screen-title">
+              <div>
+                <h2 id="soci-inici-title">5. Inici · GymFlow Soci</h2>
+                <p>Mòbil · accés ràpid a la pròxima classe, la rutina i la navegació principal.</p>
+              </div>
+              <span class="eyebrow">Wireframe 360 px</span>
+            </div>
+            <div class="phone-frame">
+              <div class="wire-toolbar">
+                <strong>Hola, Laia</strong>
+                <button class="wire-button secondary" type="button" aria-label="Ajuda">?</button>
+              </div>
+              <section class="wire-box">
+                <h3>La teva pròxima classe</h3>
+                <p>Spinning · Avui, 18:00</p>
+                <p>Sala 2 · Reserva confirmada</p>
+                <a class="wire-button secondary" href="#soci-calendari">Les meves reserves</a>
+              </section>
+              <section class="wire-box">
+                <h3>Rutina d'avui</h3>
+                <p>Tren superior · 4 exercicis · 35 min</p>
+                <a class="text-link" href="#soci-inici">Consulta la rutina</a>
+              </section>
+              <section class="wire-box">
+                <h3>Progrés</h3>
+                <p>Assistència aquest mes: 8 sessions</p>
+                <span class="line medium" aria-hidden="true"></span>
+              </section>
+              <div class="wire-actions">
+                <a class="wire-button" href="#soci-calendari">Reserva una classe</a>
+                <button class="wire-button secondary" type="button" aria-label="Comanda de veu amb micròfon">🎙 Micròfon</button>
+              </div>
+              <nav class="mobile-nav" aria-label="Navegació principal de soci">
+                <a href="#soci-inici" aria-current="page">Inici</a>
+                <a href="#soci-calendari">Reserves</a>
+                <a href="#soci-inici">Rutina</a>
+                <a href="#soci-inici">Perfil</a>
+              </nav>
+            </div>
+          </section>
+
+          <section class="card panel screen-card" id="soci-calendari" aria-labelledby="soci-calendari-title">
+            <div class="screen-title">
+              <div>
+                <h2 id="soci-calendari-title">6. Calendari de reserves · GymFlow Soci</h2>
+                <p>Mòbil · disponibilitat visible, acció principal clara i estats de reserva previstos.</p>
+              </div>
+              <span class="eyebrow">Wireframe 360 px</span>
+            </div>
+            <div class="phone-frame">
+              <div class="wire-toolbar">
+                <strong>Reserva una classe</strong>
+                <button class="wire-button secondary" type="button" aria-label="Ajuda">?</button>
+              </div>
+              <div class="wire-actions">
+                <button class="wire-button secondary" type="button">‹ Setmana anterior</button>
+                <span class="wire-note">30 nov. – 6 des.</span>
+                <button class="wire-button secondary" type="button">Setmana següent ›</button>
+              </div>
+              <div class="wire-grid" aria-label="Dies de la setmana">
+                <button class="wire-button secondary" type="button">Dl<br>30</button>
+                <button class="wire-button secondary" type="button">Dt<br>1</button>
+                <button class="wire-button" type="button" aria-current="date">Dc<br>2</button>
+                <button class="wire-button secondary" type="button">Dj<br>3</button>
+              </div>
+              <ul class="wire-list">
+                <li><strong>10:00 · Ioga</strong><br>Sala 1 · 4 places disponibles<br><a class="wire-button" href="#reserva-estats">Tria la classe</a></li>
+                <li><strong>18:00 · Spinning</strong><br>Sala 2 · 2 places disponibles<br><a class="wire-button" href="#reserva-estats">Tria la classe</a></li>
+                <li><strong>19:00 · Pilates</strong><br>Sala 3 · Classe plena<br><a class="text-link" href="#reserva-estats">Avisa'm si queda una plaça</a></li>
+              </ul>
+              <nav class="mobile-nav" aria-label="Navegació principal de soci">
+                <a href="#soci-inici">Inici</a>
+                <a href="#soci-calendari" aria-current="page">Reserves</a>
+                <a href="#soci-inici">Rutina</a>
+                <a href="#soci-inici">Perfil</a>
+              </nav>
+            </div>
+            <section id="reserva-estats" class="wire-box" aria-labelledby="reserva-estats-title">
+              <h3 id="reserva-estats-title">Estats del flux de reserva · baixa fidelitat</h3>
+              <p class="wire-note">Mostres estàtiques per al prototip: confirmació, reserva feta i classe plena.</p>
+              <div class="state-samples">
+                <article class="state-sample">
+                  <h3>1. Confirmació</h3>
+                  <p>Vols reservar Spinning, dimarts a les 18:00?</p>
+                  <button class="wire-button" type="button">Confirma la reserva</button>
+                  <button class="wire-button secondary" type="button">Torna enrere</button>
+                </article>
+                <article class="state-sample">
+                  <h3>2. Reserva feta</h3>
+                  <p>Reserva feta: Spinning, dimarts a les 18:00.</p>
+                  <button class="wire-button" type="button">D'acord</button>
+                </article>
+                <article class="state-sample">
+                  <h3>3. Classe plena</h3>
+                  <p>Aquesta classe és plena. Vols que t'avisem si queda una plaça?</p>
+                  <button class="wire-button secondary" type="button">Avisa'm</button>
+                </article>
+              </div>
+              <p class="wireflow">Flux previst: Inici → Calendari → Confirmació → Reserva feta</p>
+            </section>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
