@@ -1,20 +1,21 @@
-# Setmana 13 — Components, llistes i rutes
+# Semana 13 — Componentes, listas y rutas
 
-## Prova de teclat
+## Prueba de teclado
 
-| Comprovació | Resultat |
+| Comprobación | Resultado |
 | --- | --- |
-| Amb Tab, el focus passa per la targeta i la barra de navegació en ordre de lectura | |
-| Es veu clarament quin element té el focus | |
-| Els botons «Reserva» de les classes plenes no reben el focus | |
-| La barra marca la pàgina actual (color, negreta i línia) | |
-| En reservar al Calendari apareix «Reserva feta: …» | |
+| Con Tab, el foco pasa por la tarjeta y la barra de navegación en orden de lectura | Sí |
+| Se ve claramente qué elemento tiene el foco | Sí |
+| Los botones «Reserva» de las clases llenas no reciben el foco | Sí |
+| La barra marca la página actual (color, negrita y línea) | Al principio no salía la línea: `border-transparent` ganaba a `border-primary`. Corregido con `border-t-primary`. Ahora sí |
+| Al reservar en el Calendario aparece «Reserva feta: …» | Al principio el mensaje quedaba arriba, fuera de la pantalla. Corregido dejándolo fijo arriba (`sticky`). Ahora sí |
+| El foco no queda tapado por la barra de abajo | Sí |
 
-## Rutes
+## Rutas
 
-| Adreça | Pàgina que es veu |
+| Dirección | Página que se ve |
 | --- | --- |
-| `/` | |
-| `/calendari` | |
-| `/perfil` | |
-| `/piscina` | |
+| `/` | Inicio (redirige a `/inici`) |
+| `/calendari` | Calendario |
+| `/perfil` | Perfil |
+| `/piscina` | Inicio: la ruta no existe y `{ path: '**', redirectTo: 'inici' }` la manda a la página de inicio |
