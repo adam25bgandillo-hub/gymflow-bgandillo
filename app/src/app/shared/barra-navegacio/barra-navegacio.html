@@ -1,0 +1,17 @@
+<nav aria-label="Navegació principal" class="fixed bottom-0 inset-x-0 bg-surface border-t border-outline">
+  <ul class="max-w-md mx-auto flex">
+    @for (enllac of enllacos; track enllac.ruta) {
+      <li class="flex-1">
+        <a
+          [routerLink]="enllac.ruta"
+          routerLinkActive="text-primary font-bold border-t-primary"
+          ariaCurrentWhenActive="page"
+          class="flex min-h-12 items-center justify-center border-t-4 border-transparent
+                 focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-primary"
+        >
+          {{ enllac.text }}
+        </a>
+      </li>
+    }
+  </ul>
+</nav>

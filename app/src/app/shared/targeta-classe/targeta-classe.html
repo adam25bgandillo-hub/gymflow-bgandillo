@@ -1,0 +1,12 @@
+<article class="p-4 rounded-2xl border border-outline">
+  <h2 class="text-xl font-semibold">{{ classe().nom }}</h2>
+  <p>{{ classe().dia }} {{ classe().hora }} · {{ classe().sala }}</p>
+  @if (lliures() > 0) {
+    <p>{{ lliures() }} places lliures</p>
+  } @else {
+    <p class="text-error font-semibold">Classe plena</p>
+  }
+  <div class="mt-4">
+    <app-boto [disabled]="lliures() <= 0" (click)="reserva.emit(classe())">Reserva</app-boto>
+  </div>
+</article>
